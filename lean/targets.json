@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "b93174a5fa677b887a5606324c95033d9284821a591cc96837b07084da1f93cd",
       "source": {
-        "revision": "2845c99f4877af0be1447ccfb67ae62267ef13ea",
+        "revision": "e794c349173acb4b84224a06a543deb8bc39c3be",
         "path": "README.md",
-        "sha256": "8ae3103b176ae4d46f55eb17f97224681563b88ea3b15f75cf7de665ac93b2ac",
+        "sha256": "f1e066c8a71319f4f093a2477c9a1d246279acc71bef491c8fc9c9bae8274e80",
         "authors": [
           "Amir Khamseh",
           "Mohammad Hassan Safareh"

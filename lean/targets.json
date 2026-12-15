@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b93174a5fa677b887a5606324c95033d9284821a591cc96837b07084da1f93cd",
-      "source": {
-        "revision": "e794c349173acb4b84224a06a543deb8bc39c3be",
-        "path": "README.md",
-        "sha256": "f1e066c8a71319f4f093a2477c9a1d246279acc71bef491c8fc9c9bae8274e80",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, restricted to twenty-six leaves per center.",
-        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh asked for a decision for this leaf count in their preprint. The Trureturing blow-up construction gives a counterexample on the complete graph with fifty-four vertices.\nAmir Khamseh 与 Mohammad Hassan Safareh 在预印本中要求判定这一叶数的情形。Trureturing 的膨胀构造给出了五十四顶点完全图上的反例。"
-      },
       "reading": {
         "en": {
           "statement": "Decide whether $R^3_2(D(26,26))=54$. Equivalently, does every edge coloring of $K_{54}$ with three available colors contain a copy of $D(26,26)$ whose edges all omit some common color? A negative answer can be given by one coloring of $K_{54}$ that rules out such a copy for each of the three choices of omitted color.",
@@ -36,7 +23,44 @@
           "title": "每侧二十六叶的生成避色平衡双星",
           "value": "本问判定与双星同阶的完全图是否已足以保证每种三色染色都含一个避色副本。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "少于 54 个顶点没有副本。同阶的顶点单射自动满射。两组叶的下标各从 0 至 25，中心边也必须避色。可用的三种颜色有可能只使用其中一或两种。",
+        "correspondence": {
+          "conclusion": "对每个这样的染色 χ，都要存在一个颜色 c 和一个普通 D(26,26) 副本，使副本的 53 条树边全都避开 c。要否定等号，只需给出同一个 χ，使每个 c 与每个候选副本的组合都至少有一条树边染成 c。",
+          "correspondence": "新 README 第 5、28 行给出中英题面，第 13 行给出染色、副本和下界。Target 第 4–9 行先量化染色，再依赖染色选一个共同避色和一个双射，分别检验中心边及两组共 52 条叶边。宿主和双星同为 54 阶，普通副本的单射自动成为双射。双星阶数给出下界 54，论文 Corollary 3.2 给出上界 80。由 Definition 1.1，54 阶保证性质与所问等号等价。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=3 https://arxiv.org/pdf/2612.18292v1#page=7",
+          "definitions": "第 1 页的 Definition 1.1 取有限简单图，染色是从无向边到 t 个可用颜色的函数，允许颜色未使用。避色副本为少用至少一种颜色的普通图副本。D(a,b) 由一条中心边与两端分别相连的 a、b 条悬挂边组成。https://arxiv.org/pdf/2612.18292v1#page=1",
+          "hypotheses": "取 t=3、a=b=26。对 K₅₄ 的无向边给出一个函数，值域为三个可用颜色标签，允许函数漏掉标签。双星的两组叶各有 26 片，彼此不交，也不包含中心。副本保留全部树边，允许宿主在这些顶点间拥有其他边。",
+          "reviewer": "site-review-zHBt5FWgjchV9Z9C3WIDOfdbI_finXGpDr0LnGCssEg",
+          "scope": "本条是 Problem 9.1 第二句的固定叶数席位，每个中心 26 片叶。第一句另问使 Ramsey 数严格超过双星阶数的最小叶数。论文 Theorem 1.3 的严格下界覆盖 10、15 和至少 28。Trureturing 的 exists_no_spanning_copy 对每个自然数 a≥6 给出 K_{2a+2} 的反例，代入 26 解决本条的等号判定。第 8 页 Problem 9.2 的极限存在性和线性超额是独立子问。https://arxiv.org/pdf/2612.18292v1#page=2 https://arxiv.org/pdf/2612.18292v1#page=7 https://arxiv.org/pdf/2612.18292v1#page=8 https://github.com/the-omega-institute/trureturing/blob/521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f/D5/S3/Combinatorics/Graph/BalancedDoubleStars/BlowupLowerBound.lean#L127-L144",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh，On (t − 1)-chromatic Ramsey number of double stars，arXiv:2612.18292v1，2026 年 12 月 11 日。第 9 节 Problem 9.1 第二句在 PDF 第 7 页。将原文数学排版转写为 “Decide whether $R^3_2(D(a,a)) = 2a+2$ in the remaining balanced cases $2\\le a\\le 9$ and $a\\in\\{11,\\ldots,27\\}\\setminus\\{15\\}$.” 第二段列出的整数包含 26。两中心各取 26 片叶，原等号右侧为 54。 https://arxiv.org/pdf/2612.18292v1#page=1 https://arxiv.org/pdf/2612.18292v1#page=7"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 TopEdgeLabeling、labelGraph、简单图补图、Fin、Bool、Sum 和 Equiv。纸面的 Ramsey 等价性使用 Definition 1.1、顶点数下界与 Corollary 3.2 的有限上界。否证交接的数学依赖是固定提交 521e2bd77bf159c8600d3ccd9bd2bdc880ad3f1f 中的 exists_no_spanning_copy。",
+        "domains": "宿主为 Fin 54，标签为 Fin 3（与纸面 {1,2,3} 以加一重标对应），双星顶点为 Bool ⊕ (Fin 26 ⊕ Fin 26)。将同一个 f 用于所有边。省去颜色 c 即检查这些边在颜色 c 图的简单图补图里相邻。",
+        "evidence": {
+          "audit_sha256": "a1346789d914f2e7d7d6494b5b488b79e7b515cc93a65b30f4665b67956afe69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c11795d0841c1f7da4f48e3881ecb4f40db254a0ab3a6e9935f55c683cccfd5a"
+        },
+        "nonvacuity": "常值染色配任一双星顶点双射与一个未使用颜色就得到合法的避色副本，说明颜色域、双射域和检验的边都实际存在。独立枚举固定表的膨胀给出一个在三种避色下都失败的染色，决定全称命题为假。",
+        "preparer": "site-publication-e794c349173acb4b84224a06a543deb8bc39c3be",
+        "reviewer": "site-review-zHBt5FWgjchV9Z9C3WIDOfdbI_finXGpDr0LnGCssEg",
+        "source_sha256": "f1e066c8a71319f4f093a2477c9a1d246279acc71bef491c8fc9c9bae8274e80",
+        "target_digest": "b93174a5fa677b887a5606324c95033d9284821a591cc96837b07084da1f93cd"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Page seven, Section Nine, second sentence of Problem Nine dot One, restricted to twenty-six leaves per center.",
+        "path": "README.md",
+        "prior_credit": "Amir Khamseh and Mohammad Hassan Safareh asked for a decision for this leaf count in their preprint. The Trureturing blow-up construction gives a counterexample on the complete graph with fifty-four vertices.\nAmir Khamseh 与 Mohammad Hassan Safareh 在预印本中要求判定这一叶数的情形。Trureturing 的膨胀构造给出了五十四顶点完全图上的反例。",
+        "revision": "e794c349173acb4b84224a06a543deb8bc39c3be",
+        "sha256": "f1e066c8a71319f4f093a2477c9a1d246279acc71bef491c8fc9c9bae8274e80"
+      },
+      "state": "ready",
+      "target_digest": "b93174a5fa677b887a5606324c95033d9284821a591cc96837b07084da1f93cd"
     }
   }
 }
